@@ -1,29 +1,64 @@
 {
   "name": "fundr",
-  "version": "1.0.0",
-  "description": "",
-  "main": "server.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js",
-    "seed": "node seeds/seed.js",
-    "lint": "npx eslint **/*.js"
+  "version": "2.0.0",
+  "private": true,
+  "description": "Fundr: a crowdfunding playground. Discover projects, make simulated pledges and launch your own. React Router + Postgres, accessible by default.",
+  "homepage": "https://github.com/leoelicos/fundr#readme",
+  "license": "MIT",
+  "author": "Leo Wong <leoelicos@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leoelicos/fundr.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "type": "module",
+  "scripts": {
+    "dev": "react-router dev",
+    "build": "react-router build",
+    "start": "react-router-serve ./build/server/index.js",
+    "typecheck": "react-router typegen && tsc",
+    "lint": "oxlint",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "db:seed": "tsx scripts/seed.ts",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test"
+  },
   "dependencies": {
-    "bcrypt": "^5.0.0",
-    "connect-session-sequelize": "^7.0.4",
-    "dotenv": "^8.2.0",
-    "express": "^4.17.1",
-    "express-handlebars": "^5.2.0",
-    "express-session": "^1.17.1",
-    "mysql2": "^2.2.5",
-    "sequelize": "^6.3.5"
+    "@electric-sql/pglite": "^0.6.0",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@react-router/node": "^8.5.2",
+    "@react-router/serve": "^8.5.2",
+    "drizzle-orm": "^0.45.4",
+    "isbot": "^5.2.3",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.2",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "eslint": "^8.16.0",
-    "prettier": "^2.6.2"
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.65.1",
+    "@react-router/dev": "^8.5.2",
+    "@types/node": "^24.19.2",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "drizzle-kit": "^0.31.11",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
+    "tsx": "^4.23.15",
+    "typescript": "~7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
+  },
+  "engines": {
+    "node": "24.x"
   }
 }
