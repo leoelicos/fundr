@@ -10,9 +10,12 @@ const R = 8;
 const P = 1;
 const KEY_LENGTH = 32;
 
-function scrypt(password: string, salt: Buffer, keylen: number, options: ScryptOptions) {
+/** NFKC so the same characters typed on different keyboards hash identically. */
+const normalise = (input: string) => input.normalize('NFKC');
+
+function scrypt(plain: string, salt: Buffer, keylen: number, options: ScryptOptions) {
   return new Promise<Buffer>((resolve, reject) => {
-    scryptCb(password.normalize('NFKC'), salt, keylen, options, (error, key) =>
+    scryptCb(normalise(plain), salt, keylen, options, (error, key) =>
       error ? reject(error) : resolve(key),
     );
   });
